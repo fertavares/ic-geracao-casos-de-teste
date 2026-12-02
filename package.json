@@ -15,6 +15,7 @@
     "piloto": "node src/cli.mjs executar --modo qlearning --fluxo todos",
     "piloto:menu": "node src/cli.mjs executar --modo qlearning --fluxo menu",
     "comparar": "node src/cli.mjs comparar",
+    "comparar:controlado": "node scripts/comparacao-controlada.mjs",
     "reproduzir": "node src/cli.mjs reproduzir",
     "relatorio": "node src/cli.mjs relatorio",
     "piloto:ibge": "node src/cli.mjs executar --modo qlearning --fluxo ibge",

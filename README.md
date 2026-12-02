@@ -20,6 +20,33 @@ No IBGE, o ponto de 2010 recebeu foco, mas Enter e Espaço não disponibilizaram
 
 Os percentuais mostram quanto de cada modelo foi coberto pelos testes. O resultado de 100% no menu, por exemplo, significa que as oito transições desse fluxo foram confirmadas. A avaliação se limita às tarefas e às condições registradas; não certifica a acessibilidade completa das plataformas. A referência para a operação por teclado é o [critério 2.1.1 das Diretrizes de Acessibilidade para Conteúdo Web, versão 2.2](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
+## Comparação em páginas sintéticas
+
+O experimento controlado compara Q-learning, exploração aleatória e busca em largura (BFS) com o mesmo orçamento de teclas. São seis páginas HTML locais, com uma versão operante e outra com divergência planejada para cada um dos três fluxos. Cada cenário tem 12 execuções de Q-learning, 12 de exploração aleatória e uma de BFS, totalizando 150 execuções. Cada execução tem até 80 teclas e até oito episódios, com teto de 24 teclas por episódio.
+
+A cobertura foi medida após 12, 24, 40 e 80 teclas. No marco de 24 teclas, a BFS igualou ou superou a mediana das outras estratégias nos seis cenários. Nos dois gráficos com divergência, o Q-learning confirmou mais transições que a exploração aleatória na mediana desse marco. Os nove controles dos oráculos de M02, I08 e B08 registram a resposta esperada, a divergência e a mudança estrutural para cada transição. Os números da comparação se referem às páginas sintéticas. A coleta acima, nos portais públicos, usou Q-learning.
+
+- [Resumo da comparação](resultados_controlados/resumo.json) com as sementes, as configurações e as medidas por cenário.
+- [Registros das 150 execuções](resultados_controlados/execucoes.jsonl) com as teclas e o resultado de cada ação.
+- [Resultados dos nove controles](resultados_controlados/oraculos.json) com os vereditos e as observações de referência.
+
+### Conferir e repetir a comparação
+
+Os dados publicados podem ser conferidos com Python 3.10 ou superior. A conferência verifica as contagens e recalcula as medianas, os intervalos e o custo até a primeira divergência a partir dos registros.
+
+```powershell
+py scripts/conferir-resultados.py
+```
+
+Para repetir a comparação, prepare o ambiente conforme [as instruções de instalação](#preparar-o-ambiente-e-executar-os-testes). Os comandos abaixo gravam a execução em uma pasta nova dentro de `resultados` e conferem o que foi gerado.
+
+```powershell
+npm.cmd run comparar:controlado -- resultados/comparacao-reexecucao
+py scripts/conferir-resultados.py resultados/comparacao-reexecucao
+```
+
+No Linux ou macOS, use `npm` e `python3`. Sem um destino explícito, o comando cria uma pasta com data e hora. Um destino explícito precisa ser uma pasta que ainda não existe. A comparação publicada usou Node.js 24.22.3, GHC 9.6.6, Playwright 1.62.1 e Chromium 156.0.8078.79. A variável `CHROMIUM_EXECUTAVEL` permite indicar um binário de Chromium específico.
+
 ## Como os arquivos estão organizados
 
 | Arquivo ou pasta | Conteúdo |
@@ -27,7 +54,10 @@ Os percentuais mostram quanto de cada modelo foi coberto pelos testes. O resulta
 | `haskell/Main.hs` | Agente que escolhe as ações e atualiza a tabela Q |
 | `src` | Modelos dos fluxos, controle do navegador, regras do oráculo e geração de relatórios |
 | `test` | Testes dos modelos e do funcionamento do código |
-| `scripts/verificar_artigo.py` | Verificação dos resultados a partir dos registros usados no artigo |
+| `scripts/verificar_artigo.py` | Conferência dos registros da coleta nos portais |
+| `scripts/comparacao-controlada.mjs` e `scripts/paginas-controle.mjs` | Execução da comparação e páginas sintéticas |
+| `scripts/conferir-resultados.py` | Conferência dos registros da comparação controlada |
+| `resultados_controlados` | Dados das 150 execuções, resumo e nove controles do oráculo |
 | `package.json` e `package-lock.json` | Comandos e dependências do projeto |
 | `config.json` e `configuracoes_coleta` | Configuração atual e cópias das configurações usadas na coleta |
 | `validacao_real` | Registros dos nove episódios de Q-learning, casos de teste e reaplicações |
@@ -67,7 +97,7 @@ npm.cmd test
 npm.cmd run doctor
 ```
 
-A compilação também executa o autoteste do agente. Três testes dependem do programa Haskell compilado; sem ele, esses testes são ignorados. O resumo de `npm.cmd test` informa se isso aconteceu. No Linux ou macOS, os comandos usam `npm` e `npx` no lugar de `npm.cmd` e `npx.cmd`.
+A compilação também executa o autoteste do agente. Três testes dependem do programa Haskell compilado e são ignorados quando ele está ausente. O resumo de `npm.cmd test` informa se isso aconteceu. No Linux ou macOS, os comandos usam `npm` e `npx` no lugar de `npm.cmd` e `npx.cmd`.
 
 Cada fluxo tem uma configuração da coleta. O exemplo abaixo guarda a configuração atual, aplica a do IBGE, executa três episódios e restaura o arquivo anterior ao final:
 
@@ -126,4 +156,4 @@ A coleta original utilizou teclas nativas em uma sessão do Chrome. O código lo
 
 A semente permite repetir as escolhas do agente, mas não controla o carregamento, os cookies, o conteúdo remoto ou as alterações nas páginas. Se a estrutura ou a ordem de foco mudar, a reaplicação pode ser interrompida. Conferir os arquivos da coleta permite verificar os resultados registrados; executar os testes nas páginas atuais produz uma nova coleta, que pode apresentar outros resultados.
 
-Os metadados guardam hashes dos arquivos usados na coleta. Esses identificadores mudam mesmo quando a alteração é apenas em um comentário, como nesta revisão. Os comentários foram reescritos sem alterar as instruções executadas pelo programa. O fluxo do menu também reaproveita um piloto anterior, que já tinha diferenças em quatro arquivos da implementação. A conferência lista as diferenças em `verificacao.json`, e os metadados originais foram mantidos. Por isso, os registros permitem conferir as trajetórias e os resultados, mas não reconstruir exatamente todo o ambiente da coleta.
+Os metadados guardam hashes dos arquivos usados na coleta. Esses identificadores mudam mesmo quando a alteração é apenas em um comentário, como nesta revisão. Os comentários foram reescritos sem alterar as instruções executadas pelo programa. O fluxo do menu também reaproveita um piloto anterior, que tinha diferenças em arquivos da implementação. A conferência lista os hashes históricos e atuais em `verificacao.json`. Por isso, os registros permitem conferir as trajetórias e os resultados, mas não reconstruir exatamente todo o ambiente da coleta.
