@@ -1,0 +1,739 @@
+{
+  "chromium": "156.0.8078.79",
+  "node": "v24.22.3",
+  "configuracao": {
+    "alpha": 0.1,
+    "gamma": 0.9,
+    "epsilon": 0.2,
+    "limiteGlobal": 80,
+    "limitePassos": 24,
+    "episodios": 8,
+    "maxTabsPorBusca": 24,
+    "timeoutMs": 120,
+    "pausaTeclaMs": 0,
+    "pausaTransicaoMs": 0,
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "cortes": [
+      12,
+      24,
+      40,
+      80
+    ],
+    "sementes": [
+      20261015,
+      20268934,
+      20276853,
+      20284772,
+      20292691,
+      20300610,
+      20308529,
+      20316448,
+      20324367,
+      20332286,
+      20340205,
+      20348124
+    ]
+  },
+  "totalExecucoes": 150,
+  "resultados": [
+    {
+      "fluxo": "menu",
+      "condicao": "operante",
+      "variante": 0,
+      "transicoes": 8,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 5,
+              "min": 3,
+              "max": 6
+            },
+            {
+              "mediana": 6,
+              "min": 4,
+              "max": 8
+            },
+            {
+              "mediana": 7,
+              "min": 6,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 7,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 54.5,
+            "min": 21,
+            "max": 80
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 5,
+              "min": 3,
+              "max": 6
+            },
+            {
+              "mediana": 6,
+              "min": 4,
+              "max": 8
+            },
+            {
+              "mediana": 7,
+              "min": 6,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 7,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 53.5,
+            "min": 21,
+            "max": 80
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 6,
+              "min": 6,
+              "max": 6
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 19,
+            "min": 19,
+            "max": 19
+          }
+        }
+      }
+    },
+    {
+      "fluxo": "menu",
+      "condicao": "barreira",
+      "variante": 0,
+      "transicoes": 8,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 5,
+              "min": 5,
+              "max": 5
+            }
+          },
+          "teclas": {
+            "mediana": 40,
+            "min": 40,
+            "max": 40
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 5,
+              "min": 5,
+              "max": 5
+            }
+          },
+          "teclas": {
+            "mediana": 40,
+            "min": 40,
+            "max": 40
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "divergencias": {
+            "n": 1,
+            "teclas": {
+              "mediana": 5,
+              "min": 5,
+              "max": 5
+            }
+          },
+          "teclas": {
+            "mediana": 5,
+            "min": 5,
+            "max": 5
+          }
+        }
+      }
+    },
+    {
+      "fluxo": "ibge",
+      "condicao": "operante",
+      "variante": 0,
+      "transicoes": 8,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 2,
+              "min": 2,
+              "max": 6
+            },
+            {
+              "mediana": 3,
+              "min": 2,
+              "max": 8
+            },
+            {
+              "mediana": 5,
+              "min": 2,
+              "max": 8
+            },
+            {
+              "mediana": 5,
+              "min": 2,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 48,
+            "min": 14,
+            "max": 62
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 2.5,
+              "min": 2,
+              "max": 6
+            },
+            {
+              "mediana": 6.5,
+              "min": 2,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 2,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 2,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 32,
+            "min": 14,
+            "max": 65
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            },
+            {
+              "mediana": 8,
+              "min": 8,
+              "max": 8
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 12,
+            "min": 12,
+            "max": 12
+          }
+        }
+      }
+    },
+    {
+      "fluxo": "ibge",
+      "condicao": "barreira",
+      "variante": 0,
+      "transicoes": 8,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 6
+            },
+            {
+              "mediana": 7,
+              "min": 3,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 3,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 7,
+              "min": 7,
+              "max": 37
+            }
+          },
+          "teclas": {
+            "mediana": 80,
+            "min": 80,
+            "max": 80
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 6
+            },
+            {
+              "mediana": 5.5,
+              "min": 1,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 1,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 1,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 7,
+              "min": 7,
+              "max": 39
+            }
+          },
+          "teclas": {
+            "mediana": 80,
+            "min": 56,
+            "max": 80
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 1,
+            "teclas": {
+              "mediana": 13,
+              "min": 13,
+              "max": 13
+            }
+          },
+          "teclas": {
+            "mediana": 13,
+            "min": 13,
+            "max": 13
+          }
+        }
+      }
+    },
+    {
+      "fluxo": "banco",
+      "condicao": "operante",
+      "variante": 0,
+      "transicoes": 9,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 3,
+              "min": 3,
+              "max": 6
+            },
+            {
+              "mediana": 4,
+              "min": 3,
+              "max": 9
+            },
+            {
+              "mediana": 6,
+              "min": 3,
+              "max": 9
+            },
+            {
+              "mediana": 9,
+              "min": 3,
+              "max": 9
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 73,
+            "min": 19,
+            "max": 80
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 3,
+              "min": 3,
+              "max": 6
+            },
+            {
+              "mediana": 6,
+              "min": 3,
+              "max": 9
+            },
+            {
+              "mediana": 8,
+              "min": 3,
+              "max": 9
+            },
+            {
+              "mediana": 9,
+              "min": 7,
+              "max": 9
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 43,
+            "min": 19,
+            "max": 80
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 6,
+              "min": 6,
+              "max": 6
+            },
+            {
+              "mediana": 9,
+              "min": 9,
+              "max": 9
+            },
+            {
+              "mediana": 9,
+              "min": 9,
+              "max": 9
+            },
+            {
+              "mediana": 9,
+              "min": 9,
+              "max": 9
+            }
+          ],
+          "divergencias": {
+            "n": 0,
+            "teclas": null
+          },
+          "teclas": {
+            "mediana": 17,
+            "min": 17,
+            "max": 17
+          }
+        }
+      }
+    },
+    {
+      "fluxo": "banco",
+      "condicao": "barreira",
+      "variante": 0,
+      "transicoes": 9,
+      "resultados": {
+        "qlearning": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 6
+            },
+            {
+              "mediana": 7,
+              "min": 3,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 3,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 7,
+              "min": 7,
+              "max": 39
+            }
+          },
+          "teclas": {
+            "mediana": 80,
+            "min": 80,
+            "max": 80
+          }
+        },
+        "aleatorio": {
+          "n": 12,
+          "cobertura": [
+            {
+              "mediana": 1,
+              "min": 1,
+              "max": 6
+            },
+            {
+              "mediana": 5,
+              "min": 1,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 1,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 1,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 12,
+            "teclas": {
+              "mediana": 7,
+              "min": 7,
+              "max": 33
+            }
+          },
+          "teclas": {
+            "mediana": 80,
+            "min": 56,
+            "max": 80
+          }
+        },
+        "bfs": {
+          "n": 1,
+          "cobertura": [
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            },
+            {
+              "mediana": 7,
+              "min": 7,
+              "max": 7
+            }
+          ],
+          "divergencias": {
+            "n": 1,
+            "teclas": {
+              "mediana": 13,
+              "min": 13,
+              "max": 13
+            }
+          },
+          "teclas": {
+            "mediana": 13,
+            "min": 13,
+            "max": 13
+          }
+        }
+      }
+    }
+  ]
+}

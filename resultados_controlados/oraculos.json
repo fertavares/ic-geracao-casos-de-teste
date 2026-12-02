@@ -1,0 +1,136 @@
+[
+  {
+    "fluxo": "menu",
+    "condicao": "operante",
+    "variante": 0,
+    "transicao": "M02",
+    "referencia": "saida_observada",
+    "status": "atendido",
+    "elementoComFoco": "primeiro",
+    "controleMouse": null,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Enter"
+    ]
+  },
+  {
+    "fluxo": "menu",
+    "condicao": "barreira",
+    "variante": 0,
+    "transicao": "M02",
+    "referencia": "saida_ausente",
+    "status": "suspeita",
+    "elementoComFoco": "",
+    "controleMouse": null,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Enter"
+    ]
+  },
+  {
+    "fluxo": "ibge",
+    "condicao": "operante",
+    "variante": 0,
+    "transicao": "I08",
+    "referencia": "saida_observada",
+    "status": "atendido",
+    "elementoComFoco": "p2010",
+    "controleMouse": null,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Enter"
+    ]
+  },
+  {
+    "fluxo": "ibge",
+    "condicao": "barreira",
+    "variante": 0,
+    "transicao": "I08",
+    "referencia": "saida_ausente",
+    "status": "falha_funcional",
+    "elementoComFoco": "p2010",
+    "controleMouse": true,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Enter",
+      "Space"
+    ]
+  },
+  {
+    "fluxo": "banco",
+    "condicao": "operante",
+    "variante": 0,
+    "transicao": "B08",
+    "referencia": "saida_observada",
+    "status": "atendido",
+    "elementoComFoco": "bar",
+    "controleMouse": null,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "ArrowRight"
+    ]
+  },
+  {
+    "fluxo": "banco",
+    "condicao": "barreira",
+    "variante": 0,
+    "transicao": "B08",
+    "referencia": "saida_ausente",
+    "status": "falha_funcional",
+    "elementoComFoco": "ContextualDropdown",
+    "controleMouse": true,
+    "teclas": [
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab",
+      "Tab"
+    ]
+  },
+  {
+    "fluxo": "menu",
+    "condicao": "estrutura_alterada",
+    "variante": 0,
+    "transicao": "M02",
+    "referencia": "estrutura_alterada",
+    "status": "inconclusivo"
+  },
+  {
+    "fluxo": "ibge",
+    "condicao": "estrutura_alterada",
+    "variante": 0,
+    "transicao": "I08",
+    "referencia": "estrutura_alterada",
+    "status": "inconclusivo"
+  },
+  {
+    "fluxo": "banco",
+    "condicao": "estrutura_alterada",
+    "variante": 0,
+    "transicao": "B08",
+    "referencia": "estrutura_alterada",
+    "status": "inconclusivo"
+  }
+]

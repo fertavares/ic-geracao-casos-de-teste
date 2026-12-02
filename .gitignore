@@ -1,0 +1,8 @@
+node_modules/
+bin/
+build/
+resultados/
+resultados_verificados/
+__pycache__/
+*.py[cod]
+config.original.json
